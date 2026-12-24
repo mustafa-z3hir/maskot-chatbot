@@ -1,61 +1,38 @@
-# İnteraktif Maskot Chatbot Widget
+# Interactive Mascot Chatbot Widget
 
-Herhangi bir web sitesine tek satır `<script>` etiketiyle eklenebilen, animasyonlu 2D vektör maskot karakterli (yürüme, oturma, düşünme, şaşırma, göz kırpma) sohbet widget'ı ve canlı demo sayfası.
+A zero-dependency, drop-in animated **2D vector mascot chatbot widget** built with Vanilla JavaScript, HTML5 Canvas, and modular SVG sprites. Embeds into any website with a single `<script>` tag.
 
-## Dosya Yapısı
-- `index.html` — Bağımsız canlı demo sayfası (çift tıklayıp doğrudan tarayıcıda açabilirsiniz)
-- `maskot-widget.js` — Mevcut herhangi bir web sitesine tek satırla eklenebilen gömülü widget
-- `maskot-sprites.js` — Maskotun tüm parça görsellerini ve pivot koordinatlarını içeren modüler sprite haritası
+## Features
+- **Single-Line Embed:** Drop `<script src="maskot-widget.js"></script>` before `</body>` without touching existing styles.
+- **Modular 13-Part Animation Rig:** Independent head, eyes, shock expression, torso, arms, walking/sitting legs, and thinking pose.
+- **Lightweight & Self-Contained:** Pure inline SVG vector sprites (~30 KB total), zero external image dependencies.
+- **Easy Branding & API Hook:** Customize assistant name, quick-action buttons, colors, or connect to any LLM/backend endpoint.
 
-## Hızlı Kurulum
-Mevcut web sitenizin `</body>` etiketinden hemen önce şu tek satırı eklemeniz yeterlidir:
-
+## Quick Start
 ```html
+<!-- Add right before </body> -->
 <script src="maskot-widget.js"></script>
 ```
+Or open `index.html` directly in your browser to test the standalone demo.
 
----
+## Customizing the Mascot Character
 
-## Maskot Görselini Nasıl Değiştirirsiniz?
+The mascot is split into **13 modular sprite parts** (`maskot-sprites.js`, `maskot-widget.js`, `index.html`):
 
-Maskot tek bir sabit resim yerine **13 modüler parçadan** oluşur; böylece kolları, bacakları, gözleri ve kafası bağımsız olarak canlandırılır. Kendi karakterinizi veya şirket maskotunuzu eklemek için 2 kolay yöntem vardır:
-
-### Parça Listesi ve Önerilen Boyutlar
-
-| Parça Anahtarı | Açıklama | Boyut (`w × h`) |
+| Sprite Key | Description | Recommended Size (`w × h`) |
 | :--- | :--- | :---: |
-| `head` | Kafa (ön görünüm) | `256 × 220` |
-| `headBack` | Kafa (arka görünüm) | `256 × 220` |
-| `eyes` | Normal gözler | `157 × 73` |
-| `shock` | Şaşırma ifadesi | `129 × 84` |
-| `torso` | Gövde (ön görünüm) | `132 × 146` |
-| `torsoBack` | Gövde (arka görünüm) | `132 × 146` |
-| `armL` / `armR` | Sol ve sağ kol | `166 × 126` / `176 × 126` |
-| `legL` / `legR` | Yürüyen sol ve sağ bacak | `89 × 248` / `99 × 248` |
-| `sitLegL` / `sitLegR` | Oturan sol ve sağ bacak | `70 × 143` / `71 × 155` |
-| `thinkArm` | Düşünme pozu kolu | `79 × 109` |
+| `head` / `headBack` | Front & back head | `256 × 220` |
+| `eyes` / `shock` | Normal eyes & surprised face | `157 × 73` / `129 × 84` |
+| `torso` / `torsoBack` | Front & back body | `132 × 146` |
+| `armL` / `armR` | Left & right arms | `166 × 126` / `176 × 126` |
+| `legL` / `legR` | Walking legs | `89 × 248` / `99 × 248` |
+| `sitLegL` / `sitLegR` | Sitting legs | `70 × 143` / `71 × 155` |
+| `thinkArm` | Thinking pose arm | `79 × 109` |
 
-### Yöntem 1: Harici PNG / SVG Dosyası ile Değiştirme (En Kolay)
-1. Kendi çizdiğiniz şeffaf arka planlı `.png` veya `.svg` dosyalarını projenizde bir klasöre koyun (ör. `assets/head.png`).
-2. `maskot-sprites.js`, `maskot-widget.js` (`const SPRITES = ...`) ve `index.html` içindeki ilgili parçanın `"src"` alanını dosya yoluyla değiştirin:
+Replace the `"src"` field of any part with your own transparent `.png`/`.svg` path or Base64 data URI (`data:image/svg+xml;base64,...`) while keeping the `w × h` aspect ratio so joint pivots (`px`, `py`) stay aligned.
 
-```js
-"head": {
-  "x": 0, "y": 0, "w": 256, "h": 220, "px": 128, "py": 190,
-  "src": "assets/head.png"
-}
-```
+## Türkçe Özet
+Herhangi bir web sitesine tek `<script>` satırıyla eklenebilen, 13 parçalı modüler SVG maskot animasyonlu sohbet widget'ı. Yukarıdaki tablodaki parça boyutlarına uygun kendi `.png`/`.svg` görsellerinizi `"src"` alanına yazarak maskotu kolayca değiştirebilirsiniz.
 
-> **İpucu:** `px` ve `py` değerleri parçanın dönme/eklem noktasını (pivot) belirler. Görsellerinizi tablodaki `w × h` oranlarında hazırlarsanız mevcut koordinatlara dokunmadan animasyonlar kusursuz çalışır.
-
-### Yöntem 2: Tek Dosya (Base64 Data URI) ile Gömme
-Widget'ı harici görsel klasörü olmadan tek `.js` dosyası olarak dağıtmak isterseniz, hazırladığınız `.svg` veya `.png` görsellerini Base64'e çevirip `"src"` alanına doğrudan yazabilirsiniz:
-- SVG için: `"data:image/svg+xml;base64,<BASE64_KODU>"`
-- PNG için: `"data:image/png;base64,<BASE64_KODU>"`
-
-## Marka ve Yanıtları Özelleştirme
-- `maskot-widget.js` ve `index.html` içinde `"Vega Dijital Asistan"` başlığını ve `info@example.com` iletişim bilgilerini kendi markanıza göre güncelleyebilirsiniz.
-- Hazır sohbet yanıtları dosyanın altındaki yanıt fonksiyonundan kolayca düzenlenebilir veya bir LLM API'sine bağlanabilir.
-
-## Lisans
+## License
 MIT
