@@ -1,0 +1,14 @@
+VEGA DİJİTAL - CANLI MASKOT CHATBOT PAKETİ
+=============================================
+
+Bu pakette 2 ana dosya bulunmaktadır:
+
+1) index.html (Tam Sayfa Canlı Demo)
+   - Çift tıklayarak tarayıcıda doğrudan açıp inceleyebilirsiniz.
+   - Tüm görseller ve kodlar tek dosya içinde gömülüdür.
+
+2) maskot-widget.js (Mevcut Web Sitesine Tek Satırla Ekleme Dosyası)
+   - Mevcut kurumsal web sitenizin tasarımına dokunmadan yalnızca sağ alttaki maskotu ve sohbet penceresini ekler.
+   - Kurulumu: Web sitenizin HTML kodunda </body> etiketinden hemen önce şu tek satırı eklemeniz yeterlidir:
+
+     <script src="maskot-widget.js"></script>
