@@ -1,5 +1,8 @@
 # Interactive Mascot Chatbot Widget
 
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-OPEN%20NOW-00D9FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://mustafa-z3hir.github.io/maskot-chatbot/)
+
+
 A zero-dependency, drop-in animated **2D vector mascot chatbot widget** built with Vanilla JavaScript, HTML5 Canvas, and modular SVG sprites. Embeds into any website with a single `<script>` tag.
 
 ## Features
